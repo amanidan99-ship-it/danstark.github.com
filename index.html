@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breeze Kivu - Restaurant & Lounge Goma</title>
+    <style>
+        /* Thème Nature, Frais et Haut de Gamme */
+        :root {
+            --primary: #2d5a27;      /* Vert Olive / Nature */
+            --accent: #d4a373;       /* Bois clair / Sable */
+            --bg-light: #f4f7f4;     /* Fond très légèrement teinté vert/gris */
+            --dark: #1e241e;         /* Vert très foncé/noir pour le texte */
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', 'Georgia', serif; /* Look plus chic/resto */
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        header .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            margin-left: 25px;
+            font-family: sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section Épurée */
+        .hero {
+            background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.5)), url('https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1200') no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: normal;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #555;
+            font-style: italic;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 12px 35px;
+            text-decoration: none;
+            font-weight: bold;
+            font-family: sans-serif;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* Section Menu Visuel */
+        .section-container {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+            font-weight: normal;
+        }
+
+        .menu-category {
+            margin-bottom: 40px;
+        }
+
+        .category-title {
+            font-size: 22px;
+            color: var(--primary);
+            border-bottom: 1px solid var(--accent);
+            padding-bottom: 5px;
+            margin-bottom: 20px;
+        }
+
+        .menu-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .menu-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 15px;
+        }
+
+        .menu-name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .menu-dots {
+            flex-grow: 1;
+            border-bottom: 1px dotted #bbb;
+            margin: 0 10px;
+        }
+
+        .menu-price {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .menu-desc {
+            font-size: 14px;
+            color: #666;
+            font-family: sans-serif;
+            margin-top: -10px;
+        }
+
+        /* Petite Galerie d'ambiance */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        /* Pied de page / Contact */
+        .footer-clean {
+            background-color: var(--white);
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto 30px;
+            text-align: left;
+        }
+
+        .footer-col h5 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .footer-col p {
+            font-family: sans-serif;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .copyright {
+            font-family: sans-serif;
+            font-size: 13px;
+            color: #999;
+            margin-top: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; }
+            .menu-list { grid-template-columns: 1fr; }
+            .hero h2 { font-size: 32px; }
+            .gallery { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">BREEZE KIVU</div>
+        <nav>
+            <a href="#menu">Le Menu</a>
+            <a href="#galerie">Ambiance</a>
+            <a href="#infos">Infos</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Un havre de paix culinaire</h2>
+        <p>Fraîcheur, calme et saveurs au cœur de Goma</p>
+        <a href="https://wa.me/243810000000" class="btn-outline" target="_blank">Réserver une table</a>
+    </section>
+
+    <!-- Section Menu Style "Grand Restaurant" -->
+    <section class="section-container" id="menu">
+        <h3 class="section-title">La Carte</h3>
+        
+        <div class="menu-category">
+            <h4 class="category-title">Nos Spécialités du Lac</h4>
+            <div class="menu-list">
+                <div>
+                    <div class="menu-row">
+                        <span class="menu-name">Filet de Tilapia Poêlé</span>
+                        <span class="menu-dots"></span>
+                        <span class="menu-price">16$</span>
+                    </div>
+                    <p class="menu-desc">Tilapia frais du jour, sauce vierge aux agrumes, riz basmati.</p>
+                </div>
+                <div>
+                    <div class="menu-row">
+                        <span class="menu-name">Brochettes de Capitaine</span>
+                        <span class="menu-dots"></span>
+                        <span class="menu-price">19$</span>
+                    </div>
+                    <p class="menu-desc">Marinées au citron vert et épices locales, frites de patates douces.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h4 class="category-title">Côté Terre</h4>
+            <div class="menu-list">
+                <div>
+                    <div class="menu-row">
+                        <span class="menu-name">Poulet à la Mwamba</span>
+                        <span class="menu-dots"></span>
+                        <span class="menu-price">15$</span>
+                    </div>
+                    <p class="menu-desc">Poulet traditionnel mijoté dans une sauce onctueuse à la pâte d'arachide.</p>
+                </div>
+                <div>
+                    <div class="menu-row">
+                        <span class="menu-name">Filet Mignon de Bœuf</span>
+                        <span class="menu-dots"></span>
+                        <span class="menu-price">22$</span>
+                    </div>
+                    <p class="menu-desc">Viande tendre de l'Est, sauce au poivre vert de Masisi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Galerie d'ambiance -->
+    <section class="section-container" id="galerie">
+        <h3 class="section-title">L'Ambiance</h3>
+        <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=500" alt="Plat">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=500" alt="Salle">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=500" alt="Chef">
+        </div>
+    </section>
+
+    <!-- Pied de page avec infos locales -->
+    <footer class="footer-clean" id="infos">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h5>Lieu</h5>
+                <p>Avenue de la Corniche (Bord du Lac)</p>
+                <p>Quartier Himbi, Goma</p>
+            </div>
+            <div class="footer-col">
+                <h5>Contact direct</h5>
+                <p>Téléphone: +243 820 000 000</p>
+                <p>Email: contact@breezekivu.com</p>
+            </div>
+            <div class="footer-col">
+                <h5>Services +</h5>
+                <p>📶 Wi-Fi gratuit pour les clients</p>
+                <p>🔋 Bornes de recharge pour téléphones / PC disponibles</p>
+            </div>
+        </div>
+        <p class="copyright">&copy; 2026 Breeze Kivu. Tous droits réservés.</p>
+    </footer>
+
+</body>
+</html>
